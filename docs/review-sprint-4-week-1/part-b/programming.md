@@ -10,6 +10,7 @@
     - **The server stays the authority:** the app drops its one-bank lock for this flow, and [pilah-be #185](https://github.com/bank-sampah-PILAH/pilah-be/pull/185) pins the server rules it relies on.
     - **Design tokens** for the spacing in the code this PR moved.
     - **SOLID,** each principle with the code it applies to. See [SOLID in this week's code](#solid-in-this-weeks-code).
+    - **GoF patterns from all three categories** in the code #276 is built on: Singleton (creational), Facade (structural), Observer and Command (behavioral). They were already in the codebase, and #276 uses them rather than introducing them. See [GoF patterns in the code this week](#gof-patterns-in-the-code-this-week).
 
 ## The design issues in brief
 
@@ -166,6 +167,98 @@ The form fields and footer that #276 moved into shared methods still used bare n
 | **Liskov substitution** | Both layouts of `RegisterNasabahScreen` | Wherever the screen is used, it keeps one contract: it validates the picked bank, sends one application and reports the server's answer. Only the frame around the form differs. |
 | **Interface segregation** | `RegisterNasabahRequest(bankSampahId:)` | The in-app submit sends only the bank id, not the profile fields the onboarding path also carries. |
 | **Dependency inversion** | Both submits → `OnboardingNotifier.registerNasabah`; the list → `nasabahApprovalProvider` | The pages depend on the notifiers' methods, not on the API client, which is why the tests can mock the data source and fake the notifiers. |
+
+## GoF patterns in the code this week
+
+None of these was introduced this week. They belong to the app's existing architecture, and #276's new code goes through each one. The origin column says so.
+
+| Category | Pattern | Where #276 uses it | Origin |
+|---|---|---|---|
+| **Creational** | **Singleton** | `OnboardingRemoteDataSource`: one shared instance, which the notifier is given | Existing (injectable DI) |
+| **Structural** | **Facade** | `OnboardingNotifier.registerNasabah`: both submits call one method, which hides the data source, the `apiCall` error wrapping and the submitting state | Existing; #276's narrow submit calls it |
+| **Behavioral** | **Observer** | `nasabahApprovalProvider`: the list page watches it, and `load(silent: true)` changes its state, which rebuilds the page | Existing; #276 triggers it on return |
+| **Behavioral** | **Command** | `AppNotification.afterNavigation(show)`: the toast is passed as an action object and run two frames later, once the destination page exists | Existing; #276's toast is passed through it |
+
+### Singleton: one data source for the app
+
+```dart title="lib/features/onboarding/data/datasources/onboarding_remote_data_source.dart"
+@LazySingleton(as: OnboardingRemoteDataSource)
+class OnboardingRemoteDataSourceImpl implements OnboardingRemoteDataSource {
+  final NetworkService networkService;
+
+  OnboardingRemoteDataSourceImpl(this.networkService);
+```
+
+```dart title="lib/features/onboarding/presentation/providers/onboarding_provider.dart"
+final onboardingProvider =
+    NotifierProvider<OnboardingNotifier, OnboardingState>(
+  () => OnboardingNotifier(di<OnboardingRemoteDataSource>()),
+);
+```
+
+The container creates the instance on first use and returns that same one afterwards. The notifier depends on the abstract `OnboardingRemoteDataSource`, so the tests can replace it with a mock. This is the Dependency inversion row in the SOLID table above.
+
+### Facade: one call for a membership application
+
+```dart title="lib/features/onboarding/presentation/providers/onboarding_provider.dart"
+Future<({OnboardingResult? result, NetworkException? error})> registerNasabah(
+    RegisterNasabahRequest request) async {
+  state = const OnboardingSubmitting();
+  final either = await apiCall<OnboardingResult>(
+    func: _dataSource.registerNasabah(request),
+    mapper: (value) => value as OnboardingResult,
+  );
+  state = const OnboardingInitial();
+  return either.fold(
+    (error) => (result: null, error: error),
+    (result) => (result: result, error: null),
+  );
+}
+```
+
+The in-app submit ([`b34db8b`](https://github.com/bank-sampah-PILAH/pilah-mobile/commit/b34db8be)) calls only this method. Several parts stay hidden behind it:
+
+- the HTTP call;
+- the `Either` from `apiCall`;
+- the submitting state the button watches.
+
+The page gets back a plain record, either a result or an error.
+
+### Observer: the list redraws when its state changes
+
+```dart title="lib/features/bank_sampah_approval/presentation/pages/approval_bank_sampah_list_page.dart"
+@override
+Widget build(BuildContext context, WidgetRef ref) {
+  final state = ref.watch(nasabahApprovalProvider);
+```
+
+```dart title="lib/features/bank_sampah_approval/presentation/providers/nasabah_approval_provider.dart"
+Future<void> load({bool silent = false}) async {
+  final version = ++_loadVersion;
+  if (!silent || state is! NasabahApprovalLoaded) {
+    state = const NasabahApprovalLoading();
+  }
+```
+
+The page subscribes to the notifier with `ref.watch`. Each time `state` is assigned, the notifier tells its watchers, and the page rebuilds. #276's `_applyToAnotherBank` ([`9c7ecac`](https://github.com/bank-sampah-PILAH/pilah-mobile/commit/9c7ecac2)) only calls `load(silent: true)`. The new pending application appears because of this subscription, and the code never tells the page to redraw.
+
+### Command: a toast run after navigation
+
+```dart title="lib/core/bases/widgets/app_notification.dart"
+static void afterNavigation(void Function(BuildContext context) show) {
+  final binding = WidgetsBinding.instance;
+  binding.addPostFrameCallback((_) {
+    binding.addPostFrameCallback((_) {
+      final context = rootNavigatorKey.currentContext;
+      if (context == null) return;
+      show(context);
+    });
+    binding.scheduleFrame();
+  });
+}
+```
+
+The caller wraps "show this toast" as a function object, and `afterNavigation` stores it and runs it later. That is the Command pattern in its functional form: the request is separated from when and where it runs. #276 pops back to the list first, then passes its "Pengajuan terkirim" toast through this. The toast appears on the list page instead of being lost with the form that just closed.
 
 ## Patterns, labelled as what they are
 
