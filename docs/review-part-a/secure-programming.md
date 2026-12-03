@@ -147,6 +147,7 @@ The frontend checks make the app usable and keep users away from screens they ca
 | What the attacker tries | What happens | Why |
 |---|---|---|
 | Call an endpoint with no token | **401** | Every endpoint needs authentication unless it says otherwise |
+| Call the API from JavaScript on the fake site | The browser won't let the page read the answer | Staging and production deploy with `CORS_ALLOW_ALL_ORIGINS=false` and list only their own web origin ([Cloud Run deploy](https://github.com/bank-sampah-PILAH/pilah-be/blob/3b69835a72206158fa3664ee461f2e95172f756f/.github/workflows/deploy-cloud-run.yml#L106), [`fly.toml`](https://github.com/bank-sampah-PILAH/pilah-be/blob/3b69835a72206158fa3664ee461f2e95172f756f/fly.toml#L11-L12)). Allowing every origin is only the default for CI and local runs. CORS is a browser rule, though, so `curl` can still call the API, and it gets the 401 above |
 | Write their own JWT, or change `role` or `user_id` in a real one | **401** | The JWT is signed with our `SECRET_KEY`, which exists only on the server. Any change breaks the signature. Even a validly signed token with a role the account doesn't own is refused ([test](https://github.com/bank-sampah-PILAH/pilah-be/blob/3b69835a72206158fa3664ee461f2e95172f756f/apps/authentication/test_multirole.py#L258-L270)) |
 | Put a "Login with Google" button on the fake site and send us the Google token | **401** | Google gives a token for **our client id** only to our registered web origin and to the Android app signed with our key. A token the fake site gets for its own client id has the wrong `aud`, and the backend refuses it ([test](https://github.com/bank-sampah-PILAH/pilah-be/blob/3b69835a72206158fa3664ee461f2e95172f756f/tests/regression/identity/test_oauth.py#L174-L198)) |
 | Read the token from the real app | Not possible from another site | The tokens are in encrypted storage that belongs to our app (Android) or our origin (web). The browser's same-origin policy stops another site from reading them, and the app never logs them |
@@ -164,7 +165,6 @@ These are written down so they can be fixed, not hidden:
 
 | Limit | Effect | Fix |
 |---|---|---|
-| `CORS_ALLOW_ALL_ORIGINS` defaults to `true` | Any website may call the API from a browser. Without a token it gets only 401s, but it is more open than needed | Set `CORS_ALLOWED_ORIGINS` to the web app's origin in production |
 | The access token lives for 24 h, and logout blacklists only the refresh token | A stolen access token works until it expires | Shorter access lifetime, or check a token version on each request |
 
 ## 8. Mapping to the rubric

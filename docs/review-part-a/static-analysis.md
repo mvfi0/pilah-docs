@@ -1,8 +1,8 @@
 # Static Analysis of Program Quality
 
-!!! success "Competency level: 2"
+!!! success "Competency level: 1"
     - **Level 1:** static analysis is part of how PILAH does quality assurance. The same tools run in the editor, before every push, in CI on every PR, and on SonarCloud.
-    - **Level 2:** below are **eight worked examples**, each followed from **issue identification to issue resolution**, with the commit that fixed it. Four are SonarCloud rules (`S3776` three times, `S3358`, `S1192`, a split assertion), two come from the CI linters (mypy strict, ruff format), and one fixed the tool setup itself (a file SonarCloud was not analysing).
+    - **Applied, not only known:** below are **eight worked examples**, each followed from **issue identification to issue resolution**, with the commit that fixed it. Four are SonarCloud rules (`S3776` three times, `S3358`, `S1192`, a split assertion), two come from the CI linters (mypy strict, ruff format), and one fixed the tool setup itself (a file SonarCloud was not analysing).
     - Every fix is mine, and each one is tagged `[REFACTOR]` or explains its rule in the commit message. SonarCloud still keeps the record for three of them: on pilah-mobile #174 it lists the three `dart:S3776` issues as **CLOSED / FIXED** on the day they were raised.
     - Today SonarCloud shows **0 open issues on `staging`** in both repos.
 
@@ -19,8 +19,8 @@ Contents:
 
 | Level | Criterion |
 |---|---|
-| 1 | Knows and understands the relationship between static analysis and quality assurance, and has followed the standard pattern for applying it |
-| **2** | **Can explain examples of the application of QA in the development process, from issue identification to issue resolution, by showing the related commit** |
+| **1** | **Knows and understands the relationship between static analysis and quality assurance, and has followed the standard pattern for applying it** |
+| 2 | Can explain examples of the application of QA in the development process, from issue identification to issue resolution, by showing the related commit |
 | 3 | QA that is regular, measurable and beneficial: CI/CD guarded with a SonarQube report, 100% coverage, and no issues on `staging` and `master` |
 | 4 | Uses other tools for program quality analysis and shows the impact on profiling or performance; behavioural analysis, not just static |
 
@@ -234,8 +234,8 @@ Read with the SonarQube CLI on 3 Dec 2026:
 
 | Level | Criterion | Evidence |
 |---|---|---|
-| 1 | Understands how static analysis relates to QA | [Section 2](#2-static-analysis-and-quality-assurance): what static analysis finds that tests don't, and the reverse |
-| 1 | Follows the standard pattern for applying it | [Shift left, then gate](#the-standard-pattern-shift-left-then-gate), and the [tools in CI](#3-the-tools-and-where-they-run) of both repos |
-| **2** | Explains QA examples from issue identification to resolution, with the commit | [Section 4](#4-from-issue-to-resolution-worked-examples): eight cases plus a fix to the tool setup, each with the rule, why it matters, the fixing commit and how it was verified |
+| **1** | Understands how static analysis relates to QA | [Section 2](#2-static-analysis-and-quality-assurance): what static analysis finds that tests don't, and the reverse |
+| **1** | Follows the standard pattern for applying it | [Shift left, then gate](#the-standard-pattern-shift-left-then-gate), and the [tools in CI](#3-the-tools-and-where-they-run) of both repos |
+| 2 (beyond the claim) | Explains QA examples from issue identification to resolution, with the commit | [Section 4](#4-from-issue-to-resolution-worked-examples): eight cases plus a fix to the tool setup, each with the rule, why it matters, the fixing commit and how it was verified |
 
 See also the weekly [IR Part B Code Quality](../review/index.md) pages, which give each week's SonarCloud numbers per PR.
