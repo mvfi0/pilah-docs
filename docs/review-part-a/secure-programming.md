@@ -41,18 +41,18 @@ Both talk over HTTPS. The app sends `Authorization: Bearer <access token>` on ev
 
 The [OWASP Top 10](https://owasp.org/Top10/) lists the ten most critical web application security risks. My commit messages use the **2021** edition, the one current when the project started. OWASP published a 2025 edition later; Broken Access Control is still number 1 in it.
 
-| # | Risk (2021) | Where PILAH guards it |
-|---|---|---|
-| A01 | **Broken Access Control** | Role permission classes on every view, and every query limited to the caller's bank sampah ([section 5](#5-authorization-on-the-backend-and-the-app)) |
-| A02 | Cryptographic Failures | HTTPS only. JWTs signed with a secret key that must be set outside development. Tokens in encrypted storage on the device |
-| A03 | Injection | Django ORM (parameterized SQL). Input validated by serializers, and NUL bytes and malformed UUIDs rejected with 422 |
-| A04 | Insecure Design | Server-side rules the client cannot skip: one membership per bank, a role change only before onboarding commits, row locks against races |
-| A05 | Security Misconfiguration | The app refuses to start with fake Google tokens unless `DEBUG` is on. `SECRET_KEY` is required in production. Security headers and CSP are set |
-| A06 | Vulnerable and Outdated Components | Pinned dependency versions in `requirements.txt` and `pubspec.lock`. Swagger UI pinned with SRI hashes |
-| A07 | **Identification and Authentication Failures** | Google ID token checked on the server. Password login throttled at 5/min with a generic error. Logout blacklists the refresh token |
-| A08 | Software and Data Integrity Failures | Signed JWTs and signed registration tokens: any change breaks the signature |
-| A09 | Security Logging and Monitoring Failures | Refused role switches logged on `pilah.security.role_switch`. A request id on every log line. Tokens redacted from app logs |
-| A10 | Server-Side Request Forgery | A pasted Google Maps short link is followed one redirect at a time, and each hop is checked against a list of allowed Google hosts ([`tautan.py`](https://github.com/bank-sampah-PILAH/pilah-be/blob/3b69835a72206158fa3664ee461f2e95172f756f/apps/bank_sampah/tautan.py#L12-L18)). The OAuth `next` redirect is limited to paths on our own site |
+| # | Risk (2021) | What it means | Where PILAH guards it |
+|---|---|---|---|
+| A01 | **Broken Access Control** | Users can act outside their permissions: read or change someone else's data, or use a function meant for another role | Role permission classes on every view, and every query limited to the caller's bank sampah ([section 5](#5-authorization-on-the-backend-and-the-app)) |
+| A02 | Cryptographic Failures | Sensitive data is not protected by cryptography, or the cryptography is weak: plain HTTP, weak or leaked keys, secrets stored unencrypted | HTTPS only. JWTs signed with a secret key that must be set outside development. Tokens in encrypted storage on the device |
+| A03 | Injection | Untrusted input is sent to an interpreter as part of a command, e.g. SQL injection or cross-site scripting (XSS) | Django ORM (parameterized SQL). Input validated by serializers, and NUL bytes and malformed UUIDs rejected with 422 |
+| A04 | Insecure Design | A flaw in the design itself, so even perfect code is unsafe: a missing rule, a missing limit, or trusting the client | Server-side rules the client cannot skip: one membership per bank, a role change only before onboarding commits, row locks against races |
+| A05 | Security Misconfiguration | An insecure setup: debug mode on in production, default accounts, missing security headers, too much shown in errors | The app refuses to start with fake Google tokens unless `DEBUG` is on. `SECRET_KEY` is required in production. Security headers and CSP are set |
+| A06 | Vulnerable and Outdated Components | Libraries or frameworks with known vulnerabilities, or ones no longer maintained or updated | Pinned dependency versions in `requirements.txt` and `pubspec.lock`. Swagger UI pinned with SRI hashes |
+| A07 | **Identification and Authentication Failures** | Weak login or session handling: guessable passwords, no brute-force limit, sessions that never expire or aren't invalidated | Google ID token checked on the server. Password login throttled at 5/min with a generic error. Logout blacklists the refresh token |
+| A08 | Software and Data Integrity Failures | Code or data that is trusted without checking it wasn't changed, e.g. unsigned tokens or updates, or an untrusted CDN | Signed JWTs and signed registration tokens: any change breaks the signature |
+| A09 | Security Logging and Monitoring Failures | Attacks go unnoticed because important events aren't logged, or the logs are never watched | Refused role switches logged on `pilah.security.role_switch`. A request id on every log line. Tokens redacted from app logs |
+| A10 | Server-Side Request Forgery | The server can be made to send requests to a URL the attacker chooses, reaching internal systems | A pasted Google Maps short link is followed one redirect at a time, and each hop is checked against a list of allowed Google hosts ([`tautan.py`](https://github.com/bank-sampah-PILAH/pilah-be/blob/3b69835a72206158fa3664ee461f2e95172f756f/apps/bank_sampah/tautan.py#L12-L18)). The OAuth `next` redirect is limited to paths on our own site |
 
 My commits name the item they guard, for example [`b97596a`](https://github.com/bank-sampah-PILAH/pilah-be/commit/b97596a79a231a0e546e3cf97470de2869e2e711) *"cover that only the second bank's pengurus decides the application (OWASP A01)"* and [`df45397`](https://github.com/bank-sampah-PILAH/pilah-be/commit/df45397f9d09795ff977e3e930c8b66b5baa5fff) *"serialize role changes with onboarding writes on the account row (PIL-451, OWASP A04)"*.
 
