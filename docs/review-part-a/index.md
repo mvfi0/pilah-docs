@@ -6,9 +6,9 @@ Evidence for the individual review (IR) Part A: six mandatory competencies and f
 |---|---|---|---|
 | 1 | [Software Methodology: TDD](tdd.md) | **3** | Three features built test-first on both backend and app: pencairan, scheduled prices, void a setoran. 50 red → green pairs with commit links and sizes. Coverage per MR and Part B at 3 or above for seven weeks. Positive, negative and corner cases. 11 defects caught by a failing test before merge. Tools, stubs, mocks and dummy data, F.I.R.S.T., a rubric mapping, and test code in the appendix |
 | 2 | Best Practice Programming, SOLID | — | Not written yet |
-| 3 | Static Analysis of Program Quality | — | Not written yet |
+| 3 | [Static Analysis of Program Quality](static-analysis.md) | **2** | How static analysis relates to QA and the shift-left pattern; the linters, CodeQL and SonarCloud in both repos' CI; eight issues followed from identification to resolution with their commits (SonarCloud S3776 ×3, S3358, S1192, mypy strict, ruff format) plus a fix to SonarCloud's setup; 0 open issues on staging |
 | 4 | [Team Work with Tools](team-work-with-tools.md) | **2** | The team's tools and workflow; 33 PRs through it, all merged; how disciplined tool use helps the team; problems in how the team uses its tools |
 | 5 | Platform Monitoring | — | Not written yet |
-| 6 | Secure Programming | — | Not written yet |
+| 6 | [Secure Programming](secure-programming.md) | **2** | The stack and its security modules; all 10 OWASP Top 10 items, each with where PILAH guards it; Google sign-in checked on the server and our own JWT; role and bank-sampah authorization on the backend, a role table for every route in the app; applied in my own PRs; why a fake frontend gets nothing from our backend; known limits |
 
 See also [IR Part B, starting at Sprint 1 Week 1](../review/index.md) and [IR Part C, softskills](../review-part-c/index.md).
