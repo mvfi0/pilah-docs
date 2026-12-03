@@ -1,8 +1,8 @@
 # Secure Programming
 
-!!! success "Competency level: 2"
+!!! success "Competency level: 1"
     - **Level 1:** I name the OWASP Top 10 items and where PILAH guards each one. My commits have named them since Sprint 2 (`OWASP A01`, `A04`, …).
-    - **Level 2:** PILAH applies authentication and authorization on **both the backend and the app**:
+    - **Applied, not only known:** PILAH applies authentication and authorization on **both the backend and the app**:
         - **Authentication:** sign in with Google (OAuth 2.0 / OpenID Connect). The backend checks Google's ID token itself, then issues its own signed JWT.
         - **Backend authorization:** every endpoint is closed by default. Each one names the roles it allows, and every query is limited to the caller's own bank sampah.
         - **App authorization:** every route has a role table that refuses any route not listed in it, and the session tokens live in encrypted storage.
@@ -23,8 +23,8 @@ Contents:
 
 | Level | Criterion |
 |---|---|
-| 1 | Knows about OWASP and can name at least 3 of the 10 OWASP Top 10 items |
-| **2** | **Applies standard security practices, such as authentication and authorization, on both the backend and the frontend** |
+| **1** | **Knows about OWASP and can name at least 3 of the 10 OWASP Top 10 items** |
+| 2 | Applies standard security practices, such as authentication and authorization, on both the backend and the frontend |
 | 3 | Uses a security screening tool (Metasploit or similar) to show vulnerabilities in the system |
 | 4 | Shows the before and after of code fixed from the screening results |
 
@@ -171,9 +171,9 @@ These are written down so they can be fixed, not hidden:
 
 | Level | Criterion | Evidence |
 |---|---|---|
-| 1 | Knows OWASP, names at least 3 items | [OWASP Top 10](#3-owasp-top-10): all 10 named, each with where PILAH guards it, and named in my commit messages |
-| **2** | Authentication on the backend and frontend | [Section 4](#4-authentication-sign-in-with-google): Google ID token checked on the server, our own JWT, rate-limited password login, blacklist on logout; Google sign-in and encrypted token storage in the app |
-| **2** | Authorization on the backend and frontend | [Section 5](#5-authorization-on-the-backend-and-the-app): closed by default, role permission classes, bank-scoped queries, UUID ids; a role table for every route in the app. Applied in my own PRs (#137, #145, #185, #202, #203; app #174, #193, #276) |
-| 2 | Identifies possible security holes in the application | [Section 6](#6-can-a-fake-frontend-use-our-backend) and [section 7](#7-known-limits) |
+| **1** | Knows OWASP, names at least 3 items | [OWASP Top 10](#3-owasp-top-10): all 10 named, each with where PILAH guards it, and named in my commit messages |
+| 2 (beyond the claim) | Authentication on the backend and frontend | [Section 4](#4-authentication-sign-in-with-google): Google ID token checked on the server, our own JWT, rate-limited password login, blacklist on logout; Google sign-in and encrypted token storage in the app |
+| 2 (beyond the claim) | Authorization on the backend and frontend | [Section 5](#5-authorization-on-the-backend-and-the-app): closed by default, role permission classes, bank-scoped queries, UUID ids; a role table for every route in the app. Applied in my own PRs (#137, #145, #185, #202, #203; app #174, #193, #276) |
+| 2 (beyond the claim) | Identifies possible security holes in the application | [Section 6](#6-can-a-fake-frontend-use-our-backend) and [section 7](#7-known-limits) |
 
 Beyond the claim: the OWASP ZAP and Metasploit scans of PILAH are in [Security scans](../security/index.md).
