@@ -1,9 +1,11 @@
 # Security
 
-!!! warning "Competency level: 1"
-    **No security scan this week**, and the ZAP scan of PIL-541 and PIL-542 from the week before was still owed at this week's deadline (it ran on 11 Dec, after it). So level 3, a scan with a patch plan, isn't met.
+!!! warning "Competency level: 3 (the scan ran late, on 11 Dec)"
+    **The OWASP ZAP scan of #327 ran on 11 Dec, three days after this week's 8 Dec due date** ([report](../../security/zap-2026-12-11-pr-327.md)). It covers the web build at #327's merge, and the API behind the entry #327 relabels: the account, its bank and the role switch. It has no High alert and no new finding, the results are explained, and there's a patch plan. Two role-claim checks were done by hand. Until 11 Dec this page claimed level 1. If late evidence doesn't count for this week, the claim is level 1.
 
-    **Four OWASP Top 10 categories are guarded in this week's commits,** each with a test behind it: **A04**, **A05**, **A08** and **A09**. The commit messages in #324 and #327 go through all ten categories. Six of those lines only state that the change doesn't touch a risk ("no new package", "no request made"). That shows the risk was considered, but nothing was guarded, so they aren't counted. Level 2 needs five guarded categories, so the week is claimed at level 1.
+    **Four OWASP Top 10 categories are guarded in this week's commits,** each with a test behind it: **A04**, **A05**, **A08** and **A09**. The commit messages in #324 and #327 go through all ten categories. Six of those lines only state that the change doesn't touch a risk ("no new package", "no request made"). That shows the risk was considered, but nothing was guarded, so they aren't counted.
+
+    #317 and #324 change tests and CI, with nothing to scan; #327 is the week's only change to the app.
 
 ## OWASP categories guarded in this week's commits
 
@@ -21,6 +23,17 @@
 | A07 Identification and Authentication Failures | #324: `SONAR_TOKEN` stays in the scan action's environment and never reaches the new script | True of the code, but no test checks it |
 | A03 Injection | #324: the script takes one path argument, always quoted; #327: names are plain `Text` | The quoting is real, but untested this week; plain `Text` is how the app already worked |
 | A01, A02, A06, A10 | "No new route", "no secrets", "no new package", "no request made" | They say the change doesn't touch the risk. Nothing new is guarded |
+
+## The ZAP scan of #327 (run late, 11 Dec)
+
+Full report: [OWASP ZAP for pilah-mobile #327, 11 Dec](../../security/zap-2026-12-11-pr-327.md).
+
+| What | Result |
+|---|---|
+| Web build | Release build at #327's merge, spidered and passively scanned. Header alerts are from the local static server; the deployed nginx container sends `X-Frame-Options`, `nosniff` and `frame-ancestors 'none'`, pinned by a test |
+| API behind the entry | `GET /auth/me`, `GET /bank-sampah/me` and `POST /auth/switch-role`, signed in as a Pengurus that also holds the Nasabah role. **No 5xx.** A switch to a role the account doesn't hold: 403. The switch throttle answered 216 of 225 attacks |
+| By hand | A forged `superadmin` claim: 401. A Nasabah token after the role is taken away: 401 on the next request |
+| Gap planned | The deployed CSP has `frame-ancestors` only, no `script-src`: a full CSP for the web build, test first, A05 (plan item 1, for the team) |
 
 ## Still owed
 
