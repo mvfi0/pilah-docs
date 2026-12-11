@@ -8,7 +8,7 @@
     - **One write, all or nothing:** the role grant lives inside the flow's transaction, so a flow that fails later leaves no role behind (Unit of Work).
     - **A role only from a flow that proves the right to it:** a membership application, a valid invite, or a bank registration. There is still no endpoint that adds a role by itself.
     - **SOLID,** each principle with the code it applies to. See [SOLID in this week's code](#solid-in-this-weeks-code).
-    - **GoF:** one behavioural pattern, Strategy, with new concrete strategies introduced. No creational or structural pattern fitted this week's code, and none is claimed. See [GoF patterns this week](#gof-patterns-this-week).
+    - **GoF, all three categories:** Strategy (behavioural) **introduced**, with three new concrete strategies. Facade (structural) and Factory Method, loosely (creational), are **used**, not introduced. See [GoF patterns this week](#gof-patterns-this-week).
 
 ## The design issues in brief
 
@@ -162,10 +162,28 @@ Unlike the Nasabah grant, this one doesn't save by itself: each caller adds `rol
 | Category | Pattern | Where + commit | What it does | Introduced or used |
 |---|---|---|---|---|
 | **Behavioural** | **Strategy** | `IsMembershipApplicant` ([`6f16313`](https://github.com/bank-sampah-PILAH/pilah-be/commit/6f16313e13293faf36cd4b8c20e65b3c7309f69e)); `CanBecomePengurus`, and `CanAcceptInvite` re-based on it ([`230a21c`](https://github.com/bank-sampah-PILAH/pilah-be/commit/230a21c224dded86eec517f6ba819a387818bd05)) | DRF asks each view for its `permission_classes` and calls `has_permission` on each, without knowing which check it runs. Each endpoint swaps in its own check | **Introduced:** three new concrete strategies. The slot itself is DRF's |
-| Creational | — | — | Nothing in this week's code creates objects in a way a creational pattern describes | None claimed |
-| Structural | — | — | No adapter, facade or composite was needed: the change is a check and a grant | None claimed |
+| **Structural** | **Facade** | `apps.notification.api.queue_push`, called by `register_bank_sampah` after the grant ([`230a21c`](https://github.com/bank-sampah-PILAH/pilah-be/commit/230a21c224dded86eec517f6ba819a387818bd05)); patched in the rollback test ([`2d7d030`](https://github.com/bank-sampah-PILAH/pilah-be/commit/2d7d030dc17ea8fead2407cd4e71d69b5c66d7b8)) | One function stands in front of the notify context (push records, device tokens, WhatsApp). The bank registration calls it without knowing how a push is delivered, and the test fails the push through that one seam | **Used:** the port existed before this week. This week's code relies on it, and the rollback test depends on it |
+| **Creational** | **Factory Method**, loosely | `AccessToken.for_user(user)` in the PIL-542 tests' `auth_with_role` ([`2d7d030`](https://github.com/bank-sampah-PILAH/pilah-be/commit/2d7d030dc17ea8fead2407cd4e71d69b5c66d7b8)) | SimpleJWT's class-method constructor builds a token with the user's claims filled in. The test then overrides `role` to open a Nasabah or Pengurus session | **Used**, from the library. A loose fit: a class-method constructor, not a subclass that overrides a creation hook |
 
-The rule to cover all three categories each week was set on 28 Nov, after these commits (25–26 Nov). Next week's code covers all three.
+The rule to *introduce* a pattern from each category every week was set on 28 Nov, after these commits (25–26 Nov). So only Strategy is introduced here; the other two categories are patterns these commits use.
+
+```python
+# apps/bank_sampah/services.py, register_bank_sampah (230a21c): the role is granted,
+# then the superadmins are told through the notify context's facade
+BankOnboardingService._grant_pengurus_role(user)
+user.save(update_fields=["bank_sampah", "is_primary_pengelola", "roles", "updated_at"])
+for admin in User.objects.with_role(User.Role.SUPERADMIN).filter(is_active=True):
+    queue_push(
+        admin,
+        ...
+    )
+
+# tests/regression/identity/test_nasabah_becomes_pengurus.py (2d7d030)
+def auth_with_role(self, user: User, role: str) -> None:
+    token = AccessToken.for_user(user)   # the library's factory
+    token["role"] = role
+    self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+```
 
 **Labelled as what they are, not GoF:**
 
