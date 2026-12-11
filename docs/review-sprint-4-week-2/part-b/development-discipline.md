@@ -17,6 +17,20 @@
 | [#202 — PIL-541: give a Pengurus the Nasabah role when it joins a bank sampah](https://github.com/bank-sampah-PILAH/pilah-be/pull/202) | 26 Nov, 00:01 | +233 / −16, 7 files | 2 + 1 merge | green, gate passed, 0 issues, 100% of 16 lines | Approved by Heraldo (29 Nov); **merged 30 Nov** (19:43) |
 | [#203 — PIL-542: give a Nasabah the Pengurus role by invite or bank registration](https://github.com/bank-sampah-PILAH/pilah-be/pull/203) | 26 Nov, 00:21 | +292 / −33, 6 files | 2 + 1 merge | green, gate passed, 0 issues, 100% of 19 lines | Approved by Heraldo (29 Nov); **merged 30 Nov** (19:43) |
 
+## Why each MR has three commits
+
+Each MR is one small issue, so its history is one TDD cycle and one merge:
+
+| Commit | #202 | #203 | What it is |
+|---|---|---|---|
+| **[RED]** | [`cb3d6a8`](https://github.com/bank-sampah-PILAH/pilah-be/commit/cb3d6a8616fe95f798ce0455da79093a2bf65f58), 25 Nov 23:46 | [`2d7d030`](https://github.com/bank-sampah-PILAH/pilah-be/commit/2d7d030dc17ea8fead2407cd4e71d69b5c66d7b8), 26 Nov 00:07 | The failing tests that specify the behaviour: who may gain the role, and that a failure after the grant leaves no role behind |
+| **[GREEN]** | [`6f16313`](https://github.com/bank-sampah-PILAH/pilah-be/commit/6f16313e13293faf36cd4b8c20e65b3c7309f69e), 26 Nov 00:00 | [`230a21c`](https://github.com/bank-sampah-PILAH/pilah-be/commit/230a21c224dded86eec517f6ba819a387818bd05), 26 Nov 00:20 | The code that makes them pass |
+| Merge of `staging` | [`576d74f`](https://github.com/bank-sampah-PILAH/pilah-be/commit/576d74f2), 30 Nov 19:34 | [`08b2686`](https://github.com/bank-sampah-PILAH/pilah-be/commit/08b2686b), 30 Nov 19:34 | Not a code change. It made CI and SonarCloud run again against `staging` after the retarget (see item 6 below) |
+
+- **No [REFACTOR] commit, because GREEN was already clean.** The one cleanup this change needed was one rule shared by two flows (accepting an invite and registering a bank): `_grant_pengurus_role` and `_may_become_pengurus`. Both flows needed it from their first passing line, so it was written as a shared function in GREEN, not extracted afterwards. A refactor commit would have had nothing left to change.
+- **No fix-up commits, because the review asked for none.** Heraldo approved both MRs on 29 Nov. His two notes, an audit row for each granted role and a way to revoke a role, needed a new table and a migration, which would clash with his own PIL-326 stack. They were answered with that reason and moved to [PIL-550](https://linear.app/pilah-2/issue/PIL-550/mencatat-dan-mencabut-role-tambahan-audit-grant-revoke-saat-keluar), not added to these MRs (item 5 below).
+- **The evidence is in what each commit contains,** not in how many there are. Every commit can be reviewed on its own. Its subject carries the TDD phase, and its body names the design issue, the pattern, SOLID and the OWASP categories. The two pairs give 100% new-code coverage, a stub that fails the push after the grant, and a real data collision for the retry loop. Splitting the same work into more commits would add history, not testing.
+
 ## Planning the week
 
 1. **Only issues that can start now.** On 25 Nov, Linear was checked for unassigned issues in the active cycle. PIL-541 and PIL-542 depended only on Ghani's #184 (the `roles` field), which was in review, and their findings didn't touch the code these two change.
