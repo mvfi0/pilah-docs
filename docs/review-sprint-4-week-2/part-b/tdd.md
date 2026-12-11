@@ -66,7 +66,7 @@ def test_an_application_that_fails_while_saving_rolls_the_role_back(self) -> Non
     self.assertFalse(Nasabah.objects.filter(user=self.user).exists())
 ```
 
-The grant happens before the membership is saved, so this is the test that proves the grant is inside the transaction. Heraldo singled it out in his [approval](https://github.com/bank-sampah-PILAH/pilah-be/pull/202#pullrequestreview-6102087946): "the assertion I would have asked for".
+The grant happens before the membership is saved, so this is the test that proves the grant is inside the transaction. Heraldo singled it out in an [approval](https://github.com/bank-sampah-PILAH/pilah-be/pull/202#pullrequestreview-6102087946): "the assertion I would have asked for".
 
 ## [pilah-be #203](https://github.com/bank-sampah-PILAH/pilah-be/pull/203), PIL-542
 
@@ -93,7 +93,7 @@ def test_a_bank_registration_that_fails_midway_adds_no_role(self) -> None:
     self.assertFalse(BankSampah.objects.filter(nama="Bank Sampah Warga").exists())
 ```
 
-`queue_push` runs last, after the bank is saved and the role is granted, so a push that fails is the latest point a registration can fail. Heraldo, in his [approval](https://github.com/bank-sampah-PILAH/pilah-be/pull/203#pullrequestreview-6102088020): "the right test to have".
+`queue_push` runs last, after the bank is saved and the role is granted, so a push that fails is the latest point a registration can fail. Heraldo, in an [approval](https://github.com/bank-sampah-PILAH/pilah-be/pull/203#pullrequestreview-6102088020): "the right test to have".
 
 ## Mocks, stubs and real collaborators
 
@@ -114,7 +114,7 @@ def test_a_bank_registration_that_fails_midway_adds_no_role(self) -> None:
 | mypy `--strict` | only the 4 Windows-only `tests/load` errors, the same as on the base | same |
 | Full suite | the same 16 Windows-only failures as on the base branch, in the load-runner and deploy-workflow tests | same |
 
-On 30 Nov both PRs were merged together onto Rifqi's updated `feature/pil-251` and all 1,215 backend tests were run on PostgreSQL 16: again only the same 16 Windows-only failures. After the retarget, CI ran on Linux against `staging` and passed.
+On 30 Nov both PRs were merged together onto Ghani's updated `feature/pil-251` and all 1,215 backend tests were run on PostgreSQL 16: again only the same 16 Windows-only failures. After the retarget, CI ran on Linux against `staging` and passed.
 
 ## Positive, negative and corner cases
 

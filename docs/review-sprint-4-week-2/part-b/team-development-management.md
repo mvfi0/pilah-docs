@@ -1,7 +1,7 @@
 # Team Development Management
 
 !!! success "Competency level: 3"
-    **One review of a teammate's MR this week:** Rifqi's [pilah-mobile #294](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/294) (PIL-494, choose an assigned role after login), on 30 Nov. The [review](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/294#pullrequestreview-6110828852) has:
+    **One review of a teammate's MR this week:** Ghani's [pilah-mobile #294](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/294) (PIL-494, choose an assigned role after login), on 30 Nov. The [review](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/294#pullrequestreview-6110828852) has:
 
     - **Correctness, confirmed with permalinks:** the three guards that stop a late or stale response from restoring a logged-out session, each linked to its lines.
     - **A performance finding, measured:** choosing the role the login token already carries still calls `switch-role`. A scratch Django test against the backend it calls showed **one extra round trip, 12 SQL statements, and a second refresh token** while the login's own is never blacklisted. The [inline comment](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/294#discussion_r4738111733) gives a three-line fix and the test that would pin it.
@@ -13,7 +13,7 @@
 
 | | |
 |---|---|
-| MR | [pilah-mobile #294](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/294), Rifqi: a multi-role account chooses its role after login |
+| MR | [pilah-mobile #294](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/294), Ghani: a multi-role account chooses its role after login |
 | Reviewed | 30 Nov, 17:51 WIB, at [`02615cd`](https://github.com/bank-sampah-PILAH/pilah-mobile/commit/02615cda7beb34a69e03c4701a950da45d8ff4d0) |
 | Verdict | Comment: "the flow is correct as it is"; the finding is non-blocking |
 | What happened next | Merged on 1 Dec without the short-circuit. The finding is still on the thread, with its fix |

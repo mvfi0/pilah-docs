@@ -29,7 +29,7 @@ The work blocks are in the Work Log: [Week of 25 Nov – 1 Dec](../../logs/index
 | 27 Nov, 08:57–09:03: Linear checked for the next issue; whether PIL-543 can be stacked yet | 6 min |
 | 28 Nov, 19:57–20:06: claim notes and the presentation script for Sprint 4 Week 1; claim notes for Sprint 2 Week 3 and Sprint 3 Week 1 | 9 min |
 | 28 Nov, 21:01–21:30: GoF patterns added to the Sprint 4 Week 1 Programming page; the script updated; two working rules saved (GoF patterns, performance in reviews) | 30 min |
-| 30 Nov, 17:43–18:01: **review of Rifqi's #294**, with a measured performance finding; Heraldo's notes answered; PIL-550 created; #202 and #203 tested on the updated #184 | 18 min |
+| 30 Nov, 17:43–18:01: **review of Ghani's #294**, with a measured performance finding; Heraldo's notes answered; PIL-550 created; #202 and #203 tested on the updated #184 | 18 min |
 | 30 Nov, 19:32–20:02: #184 landed; #202 and #203 retargeted, `staging` merged in, CI green, **both merged**; `staging`'s CI and deploy watched | 29 min |
 | 1 Dec, 13:00–15:30: **PPL class session** (self-reported) | 2 h 30 min |
 | **Sprint 4 Week 2** | **5 h 51 min** |
@@ -52,6 +52,6 @@ How the figures were measured:
 - **Follow-up:** [PIL-550](https://linear.app/pilah-2/issue/PIL-550/mencatat-dan-mencabut-role-tambahan-audit-grant-revoke-saat-keluar), auditing and revoking a granted role.
 - **IR documentation:** Sprint 4 Week 1 Part B and C, and its GoF section.
 
-**Not done:** the ZAP scan of PIL-541 and PIL-542, still owed.
+**Not done this week:** the ZAP scan of PIL-541 and PIL-542. It ran late, on 11 Dec ([report](../../security/zap-2026-12-11.md)), and its time isn't counted in this week's hours.
 
 Details per competency are in [IR Part B, Sprint 4 Week 2](../../review-sprint-4-week-2/index.md).

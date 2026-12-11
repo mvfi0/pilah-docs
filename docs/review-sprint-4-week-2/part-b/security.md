@@ -1,9 +1,11 @@
 # Security
 
-!!! warning "Competency level: 1"
-    **No security scan this week.** The OWASP ZAP scan of PIL-541 and PIL-542 should have followed the merge on 30 Nov, as each finished sub-issue's has since 2 Nov. It didn't run, and it is still owed. Without a scan, level 3 (a scan, explained, with a patch plan) isn't met.
+!!! warning "Competency level: 3 (the scan ran late, on 11 Dec)"
+    **The OWASP ZAP scan of PIL-541 and PIL-542 ran on 11 Dec, ten days after this week's 1 Dec due date.** It should have followed the merge on 30 Nov, as each finished sub-issue's has since 2 Nov. Until 11 Dec this page claimed level 1. With the scan done it has a scan, explained, with a patch plan: [OWASP ZAP per sub-issue, 11 Dec](../../security/zap-2026-12-11.md). If late evidence doesn't count for this week, the claim is level 1.
 
-    **Three OWASP Top 10 categories are guarded in this week's commits,** each named in the commit message and each with a test behind it: **A01**, **A04** and **A07**. Level 2 needs five, so the week is claimed at level 1.
+    **Three OWASP Top 10 categories are guarded in this week's commits,** each named in the commit message and each with a test behind it: **A01**, **A04** and **A07**.
+
+    **The scan found one gap in this week's own code:** a Pengurus can approve its own membership application at the bank it runs ([finding 1](../../security/zap-2026-12-11.md#1-a-pengurus-can-approve-its-own-membership-application-new-from-the-manual-check)). ZAP didn't find it; the manual check afterwards did.
 
 ## OWASP categories in this week's commits
 
@@ -36,8 +38,22 @@ Heraldo's [review](https://github.com/bank-sampah-PILAH/pilah-be/pull/203#pullre
 
 Neither is claimed as guarded this week. A09 and the removal half of A01 are open until PIL-550 is built.
 
-## Still owed
+## The ZAP scan (run late, 11 Dec)
 
-| Item | Plan |
+Full report: [OWASP ZAP per sub-issue, 11 Dec](../../security/zap-2026-12-11.md). Two scans, each signed in as the role that takes the path: `POST /onboarding/nasabah` as the demo Pengurus (PIL-541), and `POST /invites/accept`, `POST /bank-sampah/invite/join` and `POST /onboarding/bank-sampah` as the demo Nasabah (PIL-542). All four were scanned from their recorded requests, with the drive's real bodies.
+
+| What | Result |
 |---|---|
-| **ZAP scan of PIL-541 and PIL-542** | Scan `POST /onboarding/nasabah` as a Pengurus, and `POST /invites/accept` and `POST /onboarding/bank-sampah` as a Nasabah, using the POST-only scanning added on 23 Nov ([report](../../security/zap-2026-11-23.md)). Then check afterwards that no account gained a role it shouldn't have |
+| ZAP alerts | No High, and no new ZAP finding: the known CSP wildcard (26 Oct) and the dev server's banner |
+| Attacks on the four role-granting paths | About 1,500, **no 5xx**. A changed invite token was refused (400); bank registration stopped at validation (422, no photo) |
+| Database afterwards | Exactly the roles and memberships the drives created. No attack gave an account a role, a membership or a team |
+| Manual check after the scan | **A Pengurus can apply at its own bank and approve itself** (200). A04 with A01. Fix planned test-first: refuse a decision on one's own application (403), and take the single-pengurus case to the team |
+| Not covered | Bank registration past validation: the scan script can't send a file yet (plan item 3) |
+
+Where the gaps go:
+
+| Gap | Where it went |
+|---|---|
+| Self-approval (finding 1) | [Patch plan](../../security/zap-2026-12-11.md#patch-plan) item 1: to be raised with the team and filed in Linear |
+| Role grants not audited (A09, from Heraldo's review) | PIL-550, as above; plan item 2 |
+| Bank registration only scanned up to validation | Plan item 3: multipart support in `tools/zap_scan.py` |

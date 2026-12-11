@@ -1,7 +1,7 @@
 # Security
 
 !!! warning "Competency level: 1"
-    **No security scan this week**, and the ZAP scan of PIL-541 and PIL-542 from the week before is still owed. So level 3, a scan with a patch plan, isn't met.
+    **No security scan this week**, and the ZAP scan of PIL-541 and PIL-542 from the week before was still owed at this week's deadline (it ran on 11 Dec, after it). So level 3, a scan with a patch plan, isn't met.
 
     **Four OWASP Top 10 categories are guarded in this week's commits,** each with a test behind it: **A04**, **A05**, **A08** and **A09**. The commit messages in #324 and #327 go through all ten categories. Six of those lines only state that the change doesn't touch a risk ("no new package", "no request made"). That shows the risk was considered, but nothing was guarded, so they aren't counted. Level 2 needs five guarded categories, so the week is claimed at level 1.
 
@@ -26,5 +26,5 @@
 
 | Item | Plan |
 |---|---|
-| **ZAP scan of PIL-541 and PIL-542** (from Sprint 4 Week 2) | Scan the three role-granting endpoints, each signed in as the role that takes the path: `POST /onboarding/nasabah` as a Pengurus, and `POST /invites/accept` and `POST /onboarding/bank-sampah` as a Nasabah. Use the POST-only scanning added on 23 Nov ([report](../../security/zap-2026-11-23.md)). Afterwards, check that no account gained a role it shouldn't have |
-| A test that runs the coverage script | Rifqi asked for it on #324 (4 Dec): a stand-in `dart` on `PATH`, to check that the script fails before rewriting paths when the tests fail. Done on 10 Dec, next week |
+| **ZAP scan of PIL-541 and PIL-542** (from Sprint 4 Week 2) | Scan the role-granting endpoints, each signed in as the role that takes the path, using the POST-only scanning added on 23 Nov ([report](../../security/zap-2026-11-23.md)), and check afterwards that no account gained a role it shouldn't have. **Done on 11 Dec, after this week's deadline:** [report](../../security/zap-2026-12-11.md), counted under Sprint 4 Week 2 |
+| A test that runs the coverage script | Ghani asked for it on #324 (4 Dec): a stand-in `dart` on `PATH`, to check that the script fails before rewriting paths when the tests fail. Done on 10 Dec, next week |

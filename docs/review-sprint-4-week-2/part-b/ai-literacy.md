@@ -8,7 +8,7 @@
     - **Failures compared, not dismissed:** "only Windows-only failures" was checked by running the base branch and matching the failures one for one (16 and 16; 4 and 4 mypy errors).
     - **Labels checked against history:** before GoF patterns were added to the Sprint 4 Week 1 page, each one was checked for whether that week's code introduced it or only used it. All four were existing, and the page says so.
 
-    Decisions with product or team impact were put to me: stacking on Rifqi's PR, whether PIL-543 could start yet, and when to merge.
+    Decisions with product or team impact were put to me: stacking on Ghani's PR, whether PIL-543 could start yet, and when to merge.
 
 Evidence for this week:
 
@@ -31,7 +31,7 @@ Evidence for this week:
 
 | Situation | What happened |
 |---|---|
-| *25 Nov:* "Can we stack on Rifqi's #184 while it's in review?" | It **read #184's open findings first** (a Django admin crash and the `/auth/me` role) and checked that neither touched the code PIL-541 and PIL-542 change, before saying yes. |
+| *25 Nov:* "Can we stack on Ghani's #184 while it's in review?" | It **read #184's open findings first** (a Django admin crash and the `/auth/me` role) and checked that neither touched the code PIL-541 and PIL-542 change, before saying yes. |
 | *25 Nov:* The full suite on Windows | 16 failures. It **ran the base branch** and matched them one for one, all in the deploy and load-test script tests. It did the same for mypy (4 and 4) before calling the run clean. |
 | *25 Nov:* Memory before more test runs | It **checked free memory first** (about 2.5 GB of commit memory), remembering the 16 Nov crash, and looked for leftover processes from the last scan. |
 | *27 Nov:* "How about PIL-543?" | It **checked what PIL-543 would sit on**, and found that Tristan had just asked for a redesign of the exact Profil UI it extends. So it advised against stacking there yet. |
@@ -49,5 +49,5 @@ Evidence for this week:
     - the 28 Nov performance rule produced the measured #294 finding two days later.
 - **Saved from what happened this week:**
     - the two 28 Nov rules (GoF patterns; performance in reviews);
-    - the PIL-541 and PIL-542 progress, including the owed ZAP scan, so it isn't forgotten;
+    - the PIL-541 and PIL-542 progress, including the owed ZAP scan, so it isn't forgotten (it ran on 11 Dec, [report](../../security/zap-2026-12-11.md));
     - the updated list of Windows-only failures (5 became 16 on `feature/pil-251`).

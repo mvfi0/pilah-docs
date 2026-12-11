@@ -29,6 +29,6 @@ Read from the SonarCloud API on 11 Dec (`api/measures/component`, `api/qualityga
 |---|---|---|
 | #202 (26 Nov) | The affected suites, 404 tests, then the full suite: only the 16 Windows-only failures, the same as on the base | ruff check and format clean; strict mypy: only the 4 Windows-only `tests/load` errors, the same as on the base; `makemigrations --check`: no changes |
 | #203 (26 Nov) | The full suite: the same 16 Windows-only failures | Same as #202 |
-| Both (30 Nov) | Merged onto Rifqi's updated `feature/pil-251`: 1,215 tests on PostgreSQL 16, the same 16 failures only | — |
+| Both (30 Nov) | Merged onto Ghani's updated `feature/pil-251`: 1,215 tests on PostgreSQL 16, the same 16 failures only | — |
 
 The 16 failures are in the deploy-workflow, cloud bootstrap and load-test script tests. They fail on Windows on file modes and shell paths, and pass on Linux CI.

@@ -41,7 +41,7 @@ Evidence for this week:
 | *4 Dec:* #324's own CI skipped the browser job | It **noticed the PR wasn't testing itself.** The change selector didn't count the script as web code. A red test, then the fix. |
 | *5 Dec:* Gabriel's #326 | From the PIL-541 and PIL-542 work in memory, it **knew accounts gain a second role after login** and checked what #326 does for them: the picker would come back. It posted this as a finding, with the scenario step by step. |
 | *5 Dec:* The usability fix (#327) | It **offered me the options** (a label in place of the email, labels on the avatars, or a sixth bottom-bar tab), with the five-tab guideline against the last. I chose. It kept the PR to the card's contents so it wouldn't clash with #326. Gabriel confirmed it by merging both branches. |
-| *7 Dec:* Rechecking #326 | Each finding was **checked against Gabriel's fix commit and SonarCloud** before approving. It also noticed his 760 px limit was measured before #327 adds a caption, and took the re-measurement on itself. |
+| *7 Dec:* Rechecking #326 | Each finding was **checked against Gabriel's fix commit and SonarCloud** before approving. It also noticed Gabriel's 760 px limit was measured before #327 adds a caption, and took the re-measurement on itself. |
 
 ## Memory as working data
 

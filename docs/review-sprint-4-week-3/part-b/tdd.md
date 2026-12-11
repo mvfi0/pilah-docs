@@ -34,7 +34,7 @@ Sprint 4 Week 3 runs from **Wed 2 Dec to Tue 8 Dec** (WIB), the IR due date. Eve
 | pilah-mobile [#324](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/324) | Release scan with browser coverage | 4 Dec, 16:14–17:03 | No coverable lines (CI scripts and workflows); 0 issues | Passed |
 | pilah-mobile [#327](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/327) | Profile entries labelled | 5 Dec, 15:30–16:49 | 100% of 39 lines at [`0ea076c`](https://github.com/bank-sampah-PILAH/pilah-mobile/commit/0ea076c2) | Passed |
 
-The figures for #317 are from the SonarCloud API, read on 11 Dec; its last analysis ran on 3 Dec, 18:00. SonarCloud keeps only the latest analysis of a PR's new-code figures, and #324 and #327 were analysed again on 10 Dec. So their figures as of the deadline are the ones Pascal recorded in his reviews on 8 Dec at 11:35, against the heads above: [#324](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/324#pullrequestreview-6234381802) ("0 issues, 0 hotspots, no new coverable lines") and [#327](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/327#pullrequestreview-6234381091) ("100% new-code coverage (39/39 lines)"). The analysis history (`api/measures/search_history`) confirms 0 issues at the 4 Dec and 5 Dec analyses.
+The figures for #317 are from the SonarCloud API, read on 11 Dec; its last analysis ran on 3 Dec, 18:00. SonarCloud keeps only the latest analysis of a PR's new-code figures, and #324 and #327 were analysed again on 10 Dec. So their figures as of the deadline are the ones Pascal recorded in the reviews on 8 Dec at 11:35, against the heads above: [#324](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/324#pullrequestreview-6234381802) ("0 issues, 0 hotspots, no new coverable lines") and [#327](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/327#pullrequestreview-6234381091) ("100% new-code coverage (39/39 lines)"). The analysis history (`api/measures/search_history`) confirms 0 issues at the 4 Dec and 5 Dec analyses.
 
 **What the coverage work did for the whole project.** Before #317, SonarCloud's `staging` analysis was at 99.8%, with 51 uncovered lines in 15 files. #317 brought `lib/` to full coverage. Then the `v2.3.0` release scan dropped `staging` to 99.1% (224 uncovered), and #324 fixes the cause.
 
@@ -120,7 +120,7 @@ The last line reads the exclusions from **both** workflows, so the two lists can
 
 **Checked locally:** 54 workflow tests, both new ones passing; the only failures were the 3 Windows-only ones that also fail on `staging`. actionlint was clean. The script itself ran 133 browser tests, all passing, with the eight measurable files at full line coverage. On CI, [run 47312384033](https://github.com/bank-sampah-PILAH/pilah-mobile/actions/runs/47312384033) passed with the browser job included.
 
-**Open at the deadline.** Rifqi asked (4 Dec) for a test that runs the script, not only reads it, and Tristan (8 Dec) for workflow edits to trigger the browser job. Both were done test-first on 10 Dec, next week.
+**Open at the deadline.** Ghani asked (4 Dec) for a test that runs the script, not only reads it, and Tristan (8 Dec) for workflow edits to trigger the browser job. Both were done test-first on 10 Dec, next week.
 
 ## [pilah-mobile #317](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/317): `lib/` to full coverage
 

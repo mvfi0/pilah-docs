@@ -19,7 +19,7 @@
 
 ## Planning the week
 
-1. **Only issues that can start now.** On 25 Nov, Linear was checked for unassigned issues in the active cycle. PIL-541 and PIL-542 depended only on Rifqi's #184 (the `roles` field), which was in review, and their findings didn't touch the code these two change.
+1. **Only issues that can start now.** On 25 Nov, Linear was checked for unassigned issues in the active cycle. PIL-541 and PIL-542 depended only on Ghani's #184 (the `roles` field), which was in review, and their findings didn't touch the code these two change.
 2. **Stacked, not blocked.** Both PRs target `feature/pil-251`, #184's branch. Each PR says so in its first line, and that it will be retargeted when #184 lands. The two are independent of each other (different files), so either could merge first.
 3. **One issue per MR, one behaviour per red/green pair.**
 4. **CI's own checks run locally before each push:** ruff check and format, `makemigrations --check`, strict mypy, diff-cover on the changed lines and the full suite. The Windows-only failures were compared with the base branch, failure for failure, before calling a run clean.

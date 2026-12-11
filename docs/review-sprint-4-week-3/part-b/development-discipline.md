@@ -14,7 +14,7 @@
 | MR | Opened (WIB) | Size | Commits | CI / SonarCloud | Status (8 Dec) |
 |---|---|---|---|---|---|
 | [#317 — test(coverage): bring lib/ to full coverage](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/317) | 3 Dec, 16:32 | +137 / −408, 21 files | 5 | green, gate passed, 0 issues, 100% of 2 lines | Approved by Pascal (3 Dec, 17:38); **merged 3 Dec** (18:01) |
-| [#324 — ci(coverage): give the release Sonar scan CI's browser coverage](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/324) | 4 Dec, 16:57 | +96 / −17, 7 files at the 8 Dec head | 4 | green incl. the browser job, gate passed, 0 issues | **Approved** by Pascal (8 Dec, 11:35); reviewed by Rifqi, Heraldo and Tristan. Waiting on Tristan to merge |
+| [#324 — ci(coverage): give the release Sonar scan CI's browser coverage](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/324) | 4 Dec, 16:57 | +96 / −17, 7 files at the 8 Dec head | 4 | green incl. the browser job, gate passed, 0 issues | **Approved** by Pascal (8 Dec, 11:35); reviewed by Ghani, Heraldo and Tristan. Waiting on Tristan to merge |
 | [#327 — fix(profile): make every profile entry say "Profil"](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/327) | 5 Dec, 16:57 | +386 / −138, 10 files at the 8 Dec head | 4 | green, gate passed, 0 issues, 100% of 39 lines | **Approved** by Heraldo (7 Dec, 15:36); reviewed by Gabriel, Tristan and Pascal |
 
 #324 and #327 were reviewed by four teammates each between 4 and 8 Dec. Their findings were answered test-first on 10 Dec, and #327 was merged that day. That is next week's work, and it isn't counted here.

@@ -16,7 +16,7 @@
 | pilah-mobile [#324](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/324) | 0 | no coverable lines | — | 0 | Passed | [Pascal's review](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/324#pullrequestreview-6234381802) at `a692685`, 8 Dec |
 | pilah-mobile [#327](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/327) | 0 | 100% of 39 lines | 0.0% | 0 | Passed | [Pascal's review](https://github.com/bank-sampah-PILAH/pilah-mobile/pull/327#pullrequestreview-6234381091) at `0ea076c`, 8 Dec |
 
-SonarCloud keeps only the latest new-code figures for a PR, and #324 and #327 were analysed again on 10 Dec. So for those two, the figures as of the deadline are the ones Pascal read off SonarCloud in his reviews. The analysis history confirms 0 issues at the 4 Dec and 5 Dec analyses.
+SonarCloud keeps only the latest new-code figures for a PR, and #324 and #327 were analysed again on 10 Dec. So for those two, the figures as of the deadline are the ones Pascal read off SonarCloud in the reviews. The analysis history confirms 0 issues at the 4 Dec and 5 Dec analyses.
 
 **Next week, for the record:** a refactor on 10 Dec in #327 briefly added one issue (S3776, cognitive complexity 16 against a limit of 15). It was fixed by extracting a method in the next commit, before the merge.
 
